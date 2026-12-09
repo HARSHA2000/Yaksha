@@ -6,7 +6,7 @@ Things only the account owner can do. Tick them off as they're done. Never paste
 | # | Step | Needed for | Status |
 |---|---|---|---|
 | 1 | Firebase project `yaksha-dev` (Spark), Phone auth on, test number added | Sign-in in dev | Done 9 Dec 2026 |
-| 2 | Install Docker Desktop (needs admin + WSL) | Local Postgres/API | To do (not installed as of 9 Dec 2026; WSL missing too) |
+| 2 | Install Docker Desktop (needs admin + WSL) | Local Postgres/API | Done 10 Dec 2026 (Docker 29.10, Compose v5.8); compose, migrations and `/ready` verified |
 | 3 | Install Android Studio (SDK + an emulator) | Building/running the Android app | Done 9 Dec 2026 (+ cmdline-tools, NDK 28.2, licenses accepted) |
 | 4 | Register the **Android dev app** in `yaksha-dev` | Sign-in on Android | Done 9 Dec 2026 (app + SHA-1/SHA-256) |
 | 4b | Firebase → Authentication → Settings → **SMS region policy**: allow **India** | Any phone sign-in, test numbers included (else error 17006 `operation-not-allowed`) | Done 9 Dec 2026; sign-in tested end to end on the emulator |
