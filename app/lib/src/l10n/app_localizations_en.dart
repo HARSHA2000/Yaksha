@@ -56,6 +56,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Sign-in isn\'t set up for this build yet.';
 
   @override
+  String get phoneSignInNotAllowed =>
+      'Phone sign-in isn\'t available for this number yet. Please contact support.';
+
+  @override
   String get tooManyRequests => 'Too many attempts. Please try again later.';
 
   @override

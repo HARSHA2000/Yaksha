@@ -178,6 +178,12 @@ abstract class AppLocalizations {
   /// **'Sign-in isn\'t set up for this build yet.'**
   String get firebaseNotConfigured;
 
+  /// No description provided for @phoneSignInNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone sign-in isn\'t available for this number yet. Please contact support.'**
+  String get phoneSignInNotAllowed;
+
   /// No description provided for @tooManyRequests.
   ///
   /// In en, this message translates to:

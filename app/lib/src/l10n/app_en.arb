@@ -20,6 +20,7 @@
   "changeNumber": "Change number",
 
   "firebaseNotConfigured": "Sign-in isn't set up for this build yet.",
+  "phoneSignInNotAllowed": "Phone sign-in isn't available for this number yet. Please contact support.",
   "tooManyRequests": "Too many attempts. Please try again later.",
   "genericError": "Something went wrong. Please try again.",
 

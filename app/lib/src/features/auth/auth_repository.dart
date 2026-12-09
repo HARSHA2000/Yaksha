@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// The signed-in user, as far as the app needs it.
@@ -11,7 +12,7 @@ class AppUser {
 }
 
 /// Why a sign-in step failed. Screens map these to localised messages.
-enum AuthFailure { notConfigured, invalidPhone, wrongCode, tooManyRequests, unknown }
+enum AuthFailure { notConfigured, notAllowed, invalidPhone, wrongCode, tooManyRequests, unknown }
 
 class AuthException implements Exception {
   const AuthException(this.failure);
@@ -102,12 +103,18 @@ class FirebaseAuthRepository implements AuthRepository {
 
   static AppUser? _toAppUser(User? u) => u == null ? null : AppUser(uid: u.uid, phoneNumber: u.phoneNumber);
 
-  static AuthException _map(FirebaseAuthException e) => AuthException(switch (e.code) {
-        'invalid-phone-number' => AuthFailure.invalidPhone,
-        'invalid-verification-code' || 'session-expired' || 'invalid-verification-id' => AuthFailure.wrongCode,
-        'too-many-requests' || 'quota-exceeded' => AuthFailure.tooManyRequests,
-        _ => AuthFailure.unknown,
-      });
+  static AuthException _map(FirebaseAuthException e) {
+    // Log the code only (never the phone number) so setup problems show in logcat.
+    debugPrint('FirebaseAuth failure: ${e.code}');
+    return AuthException(switch (e.code) {
+      'invalid-phone-number' => AuthFailure.invalidPhone,
+      'invalid-verification-code' || 'session-expired' || 'invalid-verification-id' => AuthFailure.wrongCode,
+      'too-many-requests' || 'quota-exceeded' => AuthFailure.tooManyRequests,
+      // Phone provider off, or the number's country not allowed by the SMS region policy.
+      'operation-not-allowed' => AuthFailure.notAllowed,
+      _ => AuthFailure.unknown,
+    });
+  }
 }
 
 /// Used when the build has no Firebase config: never signed in, every action fails clearly.
