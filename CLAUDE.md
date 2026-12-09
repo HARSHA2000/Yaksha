@@ -7,7 +7,7 @@ Paid, multi-tenant family + business management app (vehicles, loans, investment
 - Requirements are still being collected. Before writing app code, turn HANDOVER.md into `docs/SPEC.md` and get Harsha's approval.
 - Record every requirement or design change in `docs/CHANGELOG.md` (date, what changed, why).
 
-## Stack (proposed, confirm before building)
+## Stack (confirmed in docs/SPEC.md v0.3; see README.md to run)
 - `app/`: Flutter (Android + iOS), white-label config (name, logo, colours, bundle ID) per brand.
 - `backend/`: Go API + Postgres. Multi-tenant (tenant = family or business), per-user private data, audit log, reminders, AI.
 - Auth: phone number + OTP (Firebase Auth), verified by the Go API.

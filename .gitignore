@@ -1,0 +1,26 @@
+# Secrets and local config: never commit (see CLAUDE.md).
+.env
+*.env
+!*.env.example
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p12
+*.p8
+*.mobileprovision
+key.properties
+google-services.json
+GoogleService-Info.plist
+service-account*.json
+
+# Go
+/backend/bin/
+*.exe
+*.test
+*.out
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/

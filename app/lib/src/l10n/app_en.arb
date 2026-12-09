@@ -1,0 +1,36 @@
+{
+  "@@locale": "en",
+
+  "loginTitle": "Sign in",
+  "@loginTitle": {"description": "Title of the phone number screen"},
+  "loginSubtitle": "Enter your mobile number. We'll send you a one-time code.",
+  "phoneLabel": "Mobile number",
+  "phonePrefix": "+91",
+  "@phonePrefix": {"description": "India country code shown before the number field"},
+  "phoneInvalid": "Enter a valid 10-digit mobile number",
+  "sendOtp": "Send OTP",
+
+  "otpTitle": "Enter OTP",
+  "otpSentTo": "We sent a 6-digit code to {phone}",
+  "@otpSentTo": {"placeholders": {"phone": {"type": "String"}}},
+  "otpLabel": "6-digit code",
+  "otpInvalid": "Enter the 6-digit code",
+  "otpWrong": "That code is wrong or has expired",
+  "verify": "Verify",
+  "changeNumber": "Change number",
+
+  "firebaseNotConfigured": "Sign-in isn't set up for this build yet.",
+  "tooManyRequests": "Too many attempts. Please try again later.",
+  "genericError": "Something went wrong. Please try again.",
+
+  "homeSignedInAs": "Signed in as {phone}",
+  "@homeSignedInAs": {"placeholders": {"phone": {"type": "String"}}},
+  "serverStatus": "Server",
+  "serverChecking": "Checking…",
+  "serverVerified": "Connected, sign-in verified",
+  "serverUnreachable": "Can't reach the server",
+  "retry": "Retry",
+  "signOut": "Sign out",
+  "envBadge": "{env} build",
+  "@envBadge": {"placeholders": {"env": {"type": "String"}}}
+}

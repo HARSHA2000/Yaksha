@@ -1,0 +1,5 @@
+<!-- Dev flavor only: allow plain http to a local API (emulator 10.0.2.2 or a LAN IP).
+     Prod builds keep Android's default (HTTPS only). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application android:usesCleartextTraffic="true" />
+</manifest>
